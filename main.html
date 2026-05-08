@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome | My Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <section class="auth_container" id="authContainer">
+        <form id="registerForm" class="register_form">
+
+            <h2>Create <span>account.</span></h2>
+
+            <div class="register__form__email">
+                <label for="email">Enter an Email or Phone Number.</label>
+                <input type="email" id="register-email" name="email" required>
+            </div>
+
+            <div class="register__form__password">
+                <label for="password">Enter your password</label>
+                <input type="password" id="register-password" name="password" required>
+                <label for="password">Confirm your password</label>
+                <input type="password" id="register-confirm-password" name="password" required>
+                <p id="register-message"></p>
+            </div>
+
+            <button type="submit" id="registerBtn" class="register__button">Register</button>
+
+
+        </form>
+
+        <form id="loginForm" class="login_form">
+
+            <h2>Welcome <span>back.</span></h2>
+
+            <div class="login__form__email">
+                <label for="email">Enter your Email or Phone Number.</label>
+                <input type="email" id="login-email" name="email" required>
+            </div>
+
+            <div class="login__form__password">
+                <label for="password">Enter your password</label>
+                <input type="password" id="login-password" name="password" required>
+                <p id="login-message"></p>
+            </div>
+
+            <button type="submit" id="loginBtn" class="login__button">Login</button>
+
+
+        </form>
+    </section>
+    <script type="module"  src="UI.js"></script>
+    <script type="module"  src="validacao.js"></script>
+</body>
+
+</html>

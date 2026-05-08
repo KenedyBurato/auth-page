@@ -1,0 +1,286 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Syne:wght@700;800&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --accent: #7c6aff;
+  --accent-hover: #9b8dff;
+  --accent-dim: rgba(124, 106, 255, 0.12);
+  --bg: #0a0a0c;
+  --surface: #0f0f14;
+  --surface-hover: #13131a;
+  --border: rgba(255, 255, 255, 0.06);
+  --border-active: rgba(124, 106, 255, 0.3);
+  --text: #f0f0f5;
+  --muted: rgba(240, 240, 245, 0.35);
+  --transition: 0.65s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ── CONTAINER ── */
+
+.auth_container {
+  display: flex;
+  width: 70%;
+  height: 70vh;
+  margin: auto;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 0 0 1px var(--border), 0 0 80px rgba(124, 106, 255, 0.08);
+}
+
+/* ── PAINÉIS ── */
+
+.register_form,
+.login_form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.75rem;
+  padding: 4rem 3rem;
+  background: var(--surface);
+  border: none;
+  position: relative;
+  transition:
+    flex var(--transition),
+    opacity var(--transition),
+    filter var(--transition),
+    background var(--transition);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+/* glow de fundo */
+.register_form::before,
+.login_form::before {
+  content: '';
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124,106,255,0.18) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity var(--transition);
+  pointer-events: none;
+}
+
+.register_form::before { top: -150px; right: -150px; }
+.login_form::before    { bottom: -150px; left: -150px; }
+
+/* divisor */
+.register_form::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--border-active) 30%,
+    var(--border-active) 70%,
+    transparent 100%
+  );
+  opacity: 0.5;
+}
+
+/* número decorativo de fundo */
+.register_form .bg-label,
+.login_form .bg-label {
+  position: absolute;
+  font-family: 'Syne', sans-serif;
+  font-size: 18rem;
+  font-weight: 800;
+  color: rgba(255,255,255,0.02);
+  user-select: none;
+  pointer-events: none;
+  line-height: 1;
+  transition: opacity var(--transition), color var(--transition);
+}
+
+/* ── HEADING ── */
+
+.register_form h2,
+.login_form h2 {
+  font-family: Arial, Helvetica, sans-serif, sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  width: 100%;
+  max-width: 360px;
+  opacity: 0.9;
+}
+
+.register_form h2 span,
+.login_form h2 span {
+  color: var(--accent);
+}
+
+/* ── ESTADOS ── */
+
+.register_form.active,
+.login_form.active {
+  flex: 2.2;
+  cursor: default;
+  background: var(--surface-hover);
+}
+
+.register_form.active::before,
+.login_form.active::before {
+  opacity: 1;
+}
+
+.register_form.inactive,
+.login_form.inactive {
+  flex: 0.8;
+  opacity: 0.25;
+  filter: blur(1.5px);
+  cursor: pointer;
+}
+
+.register_form.inactive > *,
+.login_form.inactive > * {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.register_form.active > *,
+.login_form.active > * {
+  opacity: 1;
+  transition: opacity 0.5s ease 0.35s;
+}
+
+/* hint de clique quando inativo */
+.register_form.inactive::before,
+.login_form.inactive::before {
+  opacity: 0;
+}
+
+/* ── CAMPOS ── */
+
+.register__form__email,
+.register__form__password,
+.login__form__email,
+.login__form__password {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 360px;
+}
+
+label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 0.8rem 1.1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 300;
+  outline: none;
+  transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+}
+
+input:hover {
+  border-color: rgba(255,255,255,0.12);
+}
+
+input:focus {
+  border-color: var(--accent);
+  background: rgba(124, 106, 255, 0.05);
+  box-shadow: 0 0 0 3px rgba(124, 106, 255, 0.1);
+}
+
+input::placeholder {
+  color: rgba(240, 240, 245, 0.15);
+}
+
+/* ── BOTÕES ── */
+
+.register__button,
+.login__button {
+  width: 100%;
+  max-width: 360px;
+  padding: 0.9rem;
+  background: var(--accent);
+  color: #fff;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  margin-top: 0.25rem;
+}
+
+.register__button:hover,
+.login__button:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 4px 24px rgba(124, 106, 255, 0.35);
+}
+
+.register__button:active,
+.login__button:active {
+  transform: scale(0.98);
+  box-shadow: none;
+}
+
+/* ── HINT DE LADO ── */
+
+.panel-hint {
+  position: absolute;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  writing-mode: vertical-rl;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  user-select: none;
+}
+
+.register_form.inactive .panel-hint,
+.login_form.inactive .panel-hint {
+  opacity: 0.6;
+}
